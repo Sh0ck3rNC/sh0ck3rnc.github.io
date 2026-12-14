@@ -15,7 +15,8 @@
 body{margin:0;background:#0F1117}
 a{color:#7DD3FC}a:hover{color:#BAE6FD}
 </style>
-<link rel="preload" as="image" href="img/accueil/01-europa.webp">
+<link rel="preload" as="image" href="img/accueil/01-europa.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/accueil/mobile/01-europa.webp" media="(max-aspect-ratio: 4/5)">
 <style>
 html{scroll-behavior:smooth}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .35s ease,border-color .35s ease,backdrop-filter .35s ease;border-bottom:1px solid transparent}
@@ -68,16 +69,16 @@ html{scroll-behavior:smooth}
 
   <section id="top" class="hero">
     <div class="slides" aria-hidden="true">
-      <div class="slide on" data-bg="img/accueil/01-europa.webp" style="background-image:url(img/accueil/01-europa.webp)"></div>
-      <div class="slide" data-bg="img/accueil/02-jupiter.webp"></div>
-      <div class="slide" data-bg="img/accueil/03-pale-heart.webp"></div>
-      <div class="slide" data-bg="img/accueil/04-parade.webp"></div>
-      <div class="slide" data-bg="img/accueil/05-coucher.webp"></div>
-      <div class="slide" data-bg="img/accueil/06-marais.webp"></div>
-      <div class="slide" data-bg="img/accueil/07-montagnes.webp"></div>
-      <div class="slide" data-bg="img/accueil/08-cascade.webp"></div>
-      <div class="slide" data-bg="img/accueil/09-campement.webp"></div>
-      <div class="slide" data-bg="img/accueil/10-arene.webp"></div>
+      <div class="slide on" data-bg="img/accueil/01-europa.webp" data-bg-m="img/accueil/mobile/01-europa.webp"></div>
+      <div class="slide" data-bg="img/accueil/02-jupiter.webp" data-bg-m="img/accueil/mobile/02-jupiter.webp"></div>
+      <div class="slide" data-bg="img/accueil/03-pale-heart.webp" data-bg-m="img/accueil/mobile/03-pale-heart.webp"></div>
+      <div class="slide" data-bg="img/accueil/04-parade.webp" data-bg-m="img/accueil/mobile/04-parade.webp"></div>
+      <div class="slide" data-bg="img/accueil/05-coucher.webp" data-bg-m="img/accueil/mobile/05-coucher.webp"></div>
+      <div class="slide" data-bg="img/accueil/06-marais.webp" data-bg-m="img/accueil/mobile/06-marais.webp"></div>
+      <div class="slide" data-bg="img/accueil/07-montagnes.webp" data-bg-m="img/accueil/mobile/07-montagnes.webp"></div>
+      <div class="slide" data-bg="img/accueil/08-cascade.webp" data-bg-m="img/accueil/mobile/08-cascade.webp"></div>
+      <div class="slide" data-bg="img/accueil/09-campement.webp" data-bg-m="img/accueil/mobile/09-campement.webp"></div>
+      <div class="slide" data-bg="img/accueil/10-arene.webp" data-bg-m="img/accueil/mobile/10-arene.webp"></div>
     </div>
     <div class="hero-inner" style="width: 100%; max-width: 1120px; margin: 0 auto; padding: 140px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
@@ -238,7 +239,13 @@ html{scroll-behavior:smooth}
   var slides=[].slice.call(hero.querySelectorAll('.slide')),bars=[].slice.call(hero.querySelectorAll('.bar'));
   var cur=0,timer=null,paused=reduce,count=document.getElementById('count');
   hero.style.setProperty('--d',DUREE+'ms');
-  function load(i){var s=slides[i];if(s&&!s.style.backgroundImage)s.style.backgroundImage='url('+s.getAttribute('data-bg')+')'}
+  var portrait=window.matchMedia('(max-aspect-ratio: 4/5)');
+  function src(s){return s.getAttribute(portrait.matches?'data-bg-m':'data-bg')}
+  function load(i){var s=slides[i];if(s&&!s.style.backgroundImage)s.style.backgroundImage='url('+src(s)+')'}
+  load(0);
+  // Rotation de l'écran : recharger les images déjà affichées dans le bon format
+  function swap(){slides.forEach(function(s){if(s.style.backgroundImage)s.style.backgroundImage='url('+src(s)+')'})}
+  if(portrait.addEventListener)portrait.addEventListener('change',swap);else if(portrait.addListener)portrait.addListener(swap);
   function show(i){
     i=(i+slides.length)%slides.length;
     slides[cur].classList.remove('on');
