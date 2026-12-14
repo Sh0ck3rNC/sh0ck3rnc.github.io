@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="fr">
+<script>document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,62 +10,119 @@
 <meta name="theme-color" content="#0F1117">
 <title>Luca Beroule – Développeur web &amp; applicatif</title>
 <meta name="description" content="Luca Beroule, développeur web et applicatif à Païta (Nouvelle-Calédonie) : applications C# / .NET 8 pour les communes et jeu mobile Android.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
 body{margin:0;background:#0F1117}
 a{color:#7DD3FC}a:hover{color:#BAE6FD}
 </style>
-<style>html{scroll-behavior:smooth}</style>
+<link rel="preload" as="image" href="img/accueil/01-europa.webp">
+<style>
+html{scroll-behavior:smooth}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .35s ease,border-color .35s ease,backdrop-filter .35s ease;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(15,17,23,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:#242936}
+.nav a.navlink{transition:color .2s}.nav a.navlink:hover,.nav a.navlink[aria-current="true"]{color:#FFFFFF}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2;background:#0F1117}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;will-change:opacity,transform}
+.slide.on{opacity:1;animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0F1117 0%,rgba(15,17,23,.72) 28%,rgba(15,17,23,.35) 60%,rgba(15,17,23,.55) 100%),linear-gradient(to right,rgba(15,17,23,.7) 0%,rgba(15,17,23,.15) 65%)}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-ui{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bars{display:flex;gap:6px;flex:1 1 220px;max-width:420px}
+.bar{flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.bar span{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar span i{display:block;height:100%;width:0;background:#7DD3FC}
+.bar.done span i{width:100%}
+.bar.on span i{animation:fill var(--d) linear forwards}
+.paused .bar.on span i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.ctrl{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,17,23,.45);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.ctrl:hover{border-color:#7DD3FC;background:rgba(15,17,23,.7)}
+.ctrl:focus-visible,.bar:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px}
+.count{font-family:'Geist Mono',monospace;font-size:13px;color:#C3C7D1;min-width:58px}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#C3C7D1;text-decoration:none;font-family:'Geist Mono',monospace;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.8}
+.cue svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.hero .reveal{transition-duration:1s}
+@media (max-width:700px){.cue{display:none}.hero-inner{padding:110px 24px 40px!important}.nav a.navlink{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}.slide.on{animation:none}.cue svg{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #0F1117; color: #E6E8EE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<div style="min-height: 100vh; background: #0F1117; color: #E6E8EE; font-family: 'Geist', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
 
-  <header style="max-width: 1120px; margin: 0 auto; padding: 24px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-    <a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #FFFFFF; text-decoration: none">Luca Beroule<span style="color: #7DD3FC">.</span></a>
+  <header id="nav" class="nav">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+    <a href="#top" style="font-family: 'Geist', sans-serif; font-weight: 700; font-size: 20px; color: #FFFFFF; text-decoration: none">Luca Beroule<span style="color: #7DD3FC">.</span></a>
     <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 8px">
-      <a href="#projets" style="padding: 10px 14px; color: #C3C7D1; text-decoration: none; font-size: 15px">Projets</a>
-      <a href="#competences" style="padding: 10px 14px; color: #C3C7D1; text-decoration: none; font-size: 15px">Compétences</a>
-      <a href="#parcours" style="padding: 10px 14px; color: #C3C7D1; text-decoration: none; font-size: 15px">Parcours</a>
+      <a href="#projets" class="navlink" style="padding: 10px 14px; color: #C3C7D1; text-decoration: none; font-size: 15px">Projets</a>
+      <a href="#competences" class="navlink" style="padding: 10px 14px; color: #C3C7D1; text-decoration: none; font-size: 15px">Compétences</a>
+      <a href="#parcours" class="navlink" style="padding: 10px 14px; color: #C3C7D1; text-decoration: none; font-size: 15px">Parcours</a>
       <a href="#contact" style="padding: 10px 14px; color: #0F1117; background: #7DD3FC; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600">Me contacter</a>
     </nav>
+  </div>
   </header>
 
-  <section id="top" style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-    <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-      <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">Païta, Nouvelle-Calédonie · Master MIAGE en alternance</span>
-      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 9vw, 60px); line-height: 1.05; color: #FFFFFF; overflow-wrap: anywhere">Luca Beroule<br>Développeur web &amp; applicatif</h1>
-      <p style="margin: 0; max-width: 620px; font-size: 18px; color: #AEB3BF">Alternant chez ASN, je développe en C# / .NET 8 des applications web utilisées par des communes de Nouvelle-Calédonie : état civil, transport scolaire, gestion de stocks. À côté, je crée un jeu mobile Android.</p>
+  <section id="top" class="hero">
+    <div class="slides" aria-hidden="true">
+      <div class="slide on" data-bg="img/accueil/01-europa.webp" style="background-image:url(img/accueil/01-europa.webp)"></div>
+      <div class="slide" data-bg="img/accueil/02-jupiter.webp"></div>
+      <div class="slide" data-bg="img/accueil/03-pale-heart.webp"></div>
+      <div class="slide" data-bg="img/accueil/04-parade.webp"></div>
+      <div class="slide" data-bg="img/accueil/05-coucher.webp"></div>
+      <div class="slide" data-bg="img/accueil/06-marais.webp"></div>
+      <div class="slide" data-bg="img/accueil/07-montagnes.webp"></div>
+      <div class="slide" data-bg="img/accueil/08-cascade.webp"></div>
+      <div class="slide" data-bg="img/accueil/09-campement.webp"></div>
+      <div class="slide" data-bg="img/accueil/10-arene.webp"></div>
+    </div>
+    <div class="hero-inner" style="width: 100%; max-width: 1120px; margin: 0 auto; padding: 140px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
+    <div class="reveal" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">Païta, Nouvelle-Calédonie · Master MIAGE en alternance</span>
+      <h1 style="margin: 0; font-family: 'Geist', sans-serif; font-weight: 700; font-size: clamp(38px, 9vw, 60px); line-height: 1.05; color: #FFFFFF; overflow-wrap: anywhere">Luca Beroule<br>Développeur web &amp; applicatif</h1>
+      <p style="margin: 0; max-width: 620px; font-size: 18px; color: #D5D9E2">Alternant chez ASN, je développe en C# / .NET 8 des applications web utilisées par des communes de Nouvelle-Calédonie : état civil, transport scolaire, gestion de stocks. À côté, je crée un jeu mobile Android.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
         <a href="#projets" style="padding: 14px 22px; border-radius: 10px; background: #7DD3FC; color: #0F1117; font-weight: 600; text-decoration: none">Voir mes projets</a>
-        <a href="cv/Luca_Beroule_CV.pdf" target="_blank" rel="noopener" style="padding: 14px 22px; border-radius: 10px; border: 1px solid #2B303B; color: #E6E8EE; font-weight: 600; text-decoration: none">Télécharger mon CV</a>
+        <a href="cv/Luca_Beroule_CV.pdf" target="_blank" rel="noopener" style="padding: 14px 22px; border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(15,17,23,.35); color: #FFFFFF; font-weight: 600; text-decoration: none">Télécharger mon CV</a>
       </div>
     </div>
-    <div style="flex: 1 1 280px; display: flex; justify-content: center">
-      <dl style="margin: 0; width: 100%; max-width: 320px; padding: 24px; box-sizing: border-box; border-radius: 18px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A90A0">En ce moment</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">Développeur en alternance chez ASN</dd></div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A90A0">Formation</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">Master MIAGE · UNC</dd></div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A90A0">Stack principale</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">C# · ASP.NET Core · .NET 8</dd></div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A90A0">Langues</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">Français · Anglais courant</dd></div>
+    <div class="reveal" style="flex: 1 1 280px; display: flex; justify-content: center">
+      <dl style="margin: 0; width: 100%; max-width: 320px; padding: 24px; box-sizing: border-box; border-radius: 18px; background: rgba(15,17,23,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A90A0">En ce moment</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">Développeur en alternance chez ASN</dd></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A90A0">Formation</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">Master MIAGE · UNC</dd></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A90A0">Stack principale</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">C# · ASP.NET Core · .NET 8</dd></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A90A0">Langues</dt><dd style="margin: 0; color: #FFFFFF; font-weight: 600">Français · Anglais courant</dd></div>
       </dl>
     </div>
+    </div>
+    <div class="hero-ui reveal" id="heroUi">
+      <div class="bars"><button class="bar" type="button" aria-label="Image 1"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 2"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 3"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 4"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 5"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 6"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 7"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 8"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 9"><span><i></i></span></button><button class="bar" type="button" aria-label="Image 10"><span><i></i></span></button></div>
+      <span class="count" id="count" aria-live="polite">01 / 10</span>
+    </div>
+    </div>
+    <a class="cue" href="#projets" aria-label="Descendre vers les projets">Défiler<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
 
-  <section id="projets" style="max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
-    <div style="display: flex; flex-direction: column; gap: 6px">
-      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7DD3FC">01 · Projets</span>
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: #FFFFFF">Ce que j'ai construit</h2>
+  <section id="projets" style="scroll-margin-top: 64px; max-width: 1120px; margin: 0 auto; padding: 72px 24px 48px; display: flex; flex-direction: column; gap: 28px">
+    <div class="reveal" style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #7DD3FC">01 · Projets</span>
+      <h2 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 36px; color: #FFFFFF">Ce que j'ai construit</h2>
     </div>
 
-    <article style="display: flex; flex-wrap: wrap; gap: 32px; padding: 28px; border-radius: 18px; background: #171A22; border: 1px solid #242936">
+    <article class="reveal" style="display: flex; flex-wrap: wrap; gap: 32px; padding: 28px; border-radius: 18px; background: #171A22; border: 1px solid #242936">
       <div role="img" aria-label="Capture d'écran de Racing TCG" style="flex: 1 1 340px; min-height: 240px; border-radius: 12px; background: #1E2230; display: flex; align-items: center; justify-content: center; color: #8A90A0; font-size: 14px">[CAPTURE RACING TCG]</div>
       <div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
         <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #2A2312; color: #FCD34D; font-size: 13px; font-weight: 600">Projet perso · En développement</span>
-        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; color: #FFFFFF">Racing TCG</h3>
+        <h3 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 28px; color: #FFFFFF">Racing TCG</h3>
         <p style="margin: 0; color: #AEB3BF">Jeu de cartes à collectionner de voitures de course pour Android : ouverture de boosters, garage, courses et cartes à finitions Holo, Chrome et Or. Sortie prévue sur le Play Store.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <span style="padding: 4px 10px; border-radius: 6px; background: #1E2230; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C3C7D1">Kotlin</span>
-          <span style="padding: 4px 10px; border-radius: 6px; background: #1E2230; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C3C7D1">Jetpack Compose</span>
-          <span style="padding: 4px 10px; border-radius: 6px; background: #1E2230; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C3C7D1">AdMob</span>
+          <span style="padding: 4px 10px; border-radius: 6px; background: #1E2230; font-family: 'Geist Mono', monospace; font-size: 13px; color: #C3C7D1">Kotlin</span>
+          <span style="padding: 4px 10px; border-radius: 6px; background: #1E2230; font-family: 'Geist Mono', monospace; font-size: 13px; color: #C3C7D1">Jetpack Compose</span>
+          <span style="padding: 4px 10px; border-radius: 6px; background: #1E2230; font-family: 'Geist Mono', monospace; font-size: 13px; color: #C3C7D1">AdMob</span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; font-size: 15px">
           <a href="racingtcg/privacy.html">Politique de confidentialité</a>
@@ -73,89 +131,89 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
     </article>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-      <article style="padding: 24px; border-radius: 16px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 12px">
+      <article class="reveal" style="padding: 24px; border-radius: 16px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 12px">
         <div role="img" aria-label="Capture du projet" style="height: 150px; border-radius: 10px; background: #1E2230; display: flex; align-items: center; justify-content: center; color: #8A90A0; font-size: 13px">[CAPTURE]</div>
-        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #FFFFFF">Gestion d'état civil</h3>
+        <h3 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 20px; color: #FFFFFF">Gestion d'état civil</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">Application web pour les mairies : actes de naissance, mariage et décès, recherche et édition des documents officiels.</p>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A90A0">C# · ASP.NET Core · .NET 8</span>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #8A90A0">C# · ASP.NET Core · .NET 8</span>
       </article>
-      <article style="padding: 24px; border-radius: 16px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 12px">
+      <article class="reveal" style="padding: 24px; border-radius: 16px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 12px">
         <div role="img" aria-label="Capture du projet" style="height: 150px; border-radius: 10px; background: #1E2230; display: flex; align-items: center; justify-content: center; color: #8A90A0; font-size: 13px">[CAPTURE]</div>
-        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #FFFFFF">Gestion du transport scolaire</h3>
+        <h3 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 20px; color: #FFFFFF">Gestion du transport scolaire</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">Application web de suivi des élèves transportés, des circuits et des documents, utilisée par des communes.</p>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A90A0">C# · .NET · Entity Framework · Kendo UI</span>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #8A90A0">C# · .NET · Entity Framework · Kendo UI</span>
       </article>
-      <article style="padding: 24px; border-radius: 16px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 12px">
+      <article class="reveal" style="padding: 24px; border-radius: 16px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 12px">
         <div role="img" aria-label="Capture du projet" style="height: 150px; border-radius: 10px; background: #1E2230; display: flex; align-items: center; justify-content: center; color: #8A90A0; font-size: 13px">[CAPTURE]</div>
-        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #FFFFFF">Gestion de stocks</h3>
+        <h3 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 20px; color: #FFFFFF">Gestion de stocks</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">Application web de gestion des stocks pour une commune : entrées, sorties et inventaire.</p>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A90A0">C# · ASP.NET Core · .NET 8</span>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #8A90A0">C# · ASP.NET Core · .NET 8</span>
       </article>
     </div>
   </section>
 
-  <section id="competences" style="max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
-    <div style="display: flex; flex-direction: column; gap: 6px">
-      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7DD3FC">02 · Compétences</span>
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: #FFFFFF">Ma stack</h2>
+  <section id="competences" style="scroll-margin-top: 64px; max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
+    <div class="reveal" style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #7DD3FC">02 · Compétences</span>
+      <h2 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 36px; color: #FFFFFF">Ma stack</h2>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-      <div style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
+      <div class="reveal" style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
         <h3 style="margin: 0; font-size: 16px; color: #FFFFFF">Back-end</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">C# · ASP.NET Core MVC · .NET 8 · Entity Framework · Spring Boot · NestJS · PHP · Python</p>
       </div>
-      <div style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
+      <div class="reveal" style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
         <h3 style="margin: 0; font-size: 16px; color: #FFFFFF">Front-end</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">HTML · CSS · JavaScript · Kendo UI · Vue · AngularJS · Thymeleaf</p>
       </div>
-      <div style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
+      <div class="reveal" style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
         <h3 style="margin: 0; font-size: 16px; color: #FFFFFF">Mobile</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">Kotlin · Jetpack Compose · AdMob</p>
       </div>
-      <div style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
+      <div class="reveal" style="padding: 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936; display: flex; flex-direction: column; gap: 8px">
         <h3 style="margin: 0; font-size: 16px; color: #FFFFFF">Outils</h3>
         <p style="margin: 0; color: #AEB3BF; font-size: 15px">Git · Azure DevOps · SQL · C / Bash · OpenDataSoft</p>
       </div>
     </div>
   </section>
 
-  <section id="parcours" style="max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
-    <div style="display: flex; flex-direction: column; gap: 6px">
-      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7DD3FC">03 · Parcours</span>
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: #FFFFFF">Expérience &amp; formation</h2>
+  <section id="parcours" style="scroll-margin-top: 64px; max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 28px">
+    <div class="reveal" style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #7DD3FC">03 · Parcours</span>
+      <h2 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 36px; color: #FFFFFF">Expérience &amp; formation</h2>
     </div>
     <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
-      <li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
-        <span style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">2024 – aujourd'hui</span>
+      <li class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
+        <span style="flex: 0 0 160px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">2024 – aujourd'hui</span>
         <div style="flex: 999 1 320px; min-width: 0"><strong style="color: #FFFFFF">Développeur en alternance</strong> · ASN<br><span style="color: #AEB3BF; font-size: 15px">Applications web en C# / .NET 8 pour des communes : état civil, transport scolaire, gestion de stocks.</span></div>
       </li>
-      <li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
-        <span style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">2025 – 2027</span>
+      <li class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
+        <span style="flex: 0 0 160px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">2025 – 2027</span>
         <div style="flex: 999 1 320px; min-width: 0"><strong style="color: #FFFFFF">Master MIAGE</strong> · Université de la Nouvelle-Calédonie<br><span style="color: #AEB3BF; font-size: 15px">En cours, en alternance.</span></div>
       </li>
-      <li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
-        <span style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">2023 · 13 semaines</span>
+      <li class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
+        <span style="flex: 0 0 160px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">2023 · 13 semaines</span>
         <div style="flex: 999 1 320px; min-width: 0"><strong style="color: #FFFFFF">Stage de licence</strong> · ARCNET<br><span style="color: #AEB3BF; font-size: 15px">Module de gestion de documents pour l'application Gestion des Transports Scolaires (C# .NET Core, Kendo UI, Entity Framework).</span></div>
       </li>
-      <li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
-        <span style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">2022 – 2024</span>
+      <li class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
+        <span style="flex: 0 0 160px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">2022 – 2024</span>
         <div style="flex: 999 1 320px; min-width: 0"><strong style="color: #FFFFFF">Licence MIAGE</strong> · Université de la Nouvelle-Calédonie<br><span style="color: #AEB3BF; font-size: 15px">Mention Assez Bien.</span></div>
       </li>
-      <li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
-        <span style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">2022 · 6 semaines</span>
+      <li class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
+        <span style="flex: 0 0 160px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">2022 · 6 semaines</span>
         <div style="flex: 999 1 320px; min-width: 0"><strong style="color: #FFFFFF">Stage de BTS</strong> · ARCNET<br><span style="color: #AEB3BF; font-size: 15px">Module de gestion pour le site de l'UPRA Équine (C#, .NET Core, Azure DevOps).</span></div>
       </li>
-      <li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
-        <span style="flex: 0 0 160px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7DD3FC">2021 – 2022</span>
+      <li class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 22px; border-radius: 14px; background: #171A22; border: 1px solid #242936">
+        <span style="flex: 0 0 160px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #7DD3FC">2021 – 2022</span>
         <div style="flex: 999 1 320px; min-width: 0"><strong style="color: #FFFFFF">BTS SIO, option SLAM</strong> · Lycée du Grand Nouméa<br><span style="color: #AEB3BF; font-size: 15px">Dont un stage à la DINUM (mission Transformation numérique) : datavisualisation avec OpenDataSoft.</span></div>
       </li>
     </ol>
   </section>
 
-  <section id="contact" style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px">
-    <div style="padding: 40px; border-radius: 20px; background: #171A22; border: 1px solid #242936; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+  <section id="contact" style="scroll-margin-top: 64px; max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px">
+    <div class="reveal" style="padding: 40px; border-radius: 20px; background: #171A22; border: 1px solid #242936; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
       <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; color: #FFFFFF">Travaillons ensemble</h2>
+        <h2 style="margin: 0; font-family: 'Geist', sans-serif; font-size: 32px; color: #FFFFFF">Travaillons ensemble</h2>
         <p style="margin: 0; color: #AEB3BF">Un projet, une question ou une opportunité ? Écrivez-moi.</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -167,5 +225,49 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
   </section>
 
 </div>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // En-tête : fond opaque après le haut de page
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // Diaporama
+  var DUREE=13000,hero=document.getElementById('top');
+  var slides=[].slice.call(hero.querySelectorAll('.slide')),bars=[].slice.call(hero.querySelectorAll('.bar'));
+  var cur=0,timer=null,paused=reduce,count=document.getElementById('count');
+  hero.style.setProperty('--d',DUREE+'ms');
+  function load(i){var s=slides[i];if(s&&!s.style.backgroundImage)s.style.backgroundImage='url('+s.getAttribute('data-bg')+')'}
+  function show(i){
+    i=(i+slides.length)%slides.length;
+    slides[cur].classList.remove('on');
+    load(i);void slides[i].offsetWidth;slides[i].classList.add('on');
+    bars.forEach(function(b,k){b.classList.toggle('done',k<i);b.classList.remove('on')});
+    void bars[i].offsetWidth;bars[i].classList.add('on');
+    cur=i;count.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+slides.length).slice(-2);
+    load(i+1);schedule();
+  }
+  function schedule(){clearTimeout(timer);if(!paused)timer=setTimeout(function(){show(cur+1)},DUREE)}
+  function setPaused(p){paused=p;hero.classList.toggle('paused',p);
+    if(p){clearTimeout(timer)}else{show(cur)}}
+  bars.forEach(function(b,k){b.addEventListener('click',function(){show(k)})});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else if(!paused)schedule()});
+  if(reduce){setPaused(true);bars[0].classList.add('done')}else{show(0)}
+
+  // Apparition des volets au défilement
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('reveal')});
+    el.style.transitionDelay=Math.min(sib.indexOf(el)*90,450)+'ms'});
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e)})}
+
+  // Lien actif dans le menu
+  var links={};[].forEach.call(document.querySelectorAll('.navlink'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){var so=new IntersectionObserver(function(en){en.forEach(function(e){var a=links[e.target.id];if(a){if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var t=document.getElementById(id);if(t)so.observe(t)})}
+})();
+</script>
 </body>
 </html>
